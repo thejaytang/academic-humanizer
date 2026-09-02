@@ -11,7 +11,7 @@
 
 <p align="center">
   <a href="https://github.com/thejaytang/academic-humanizer/actions/workflows/validate.yml"><img src="https://github.com/thejaytang/academic-humanizer/actions/workflows/validate.yml/badge.svg" alt="Validation"></a>
-  <a href="https://github.com/thejaytang/academic-humanizer/releases/tag/v1.1.0"><img src="https://img.shields.io/badge/release-v1.1.0-2ea44f" alt="v1.1.0"></a>
+  <a href="https://github.com/thejaytang/academic-humanizer/releases/tag/v1.2.0"><img src="https://img.shields.io/badge/release-v1.2.0-2ea44f" alt="v1.2.0"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="MIT License"></a>
   <img src="https://img.shields.io/badge/Codex-skill-111827" alt="Codex skill">
 </p>
@@ -26,6 +26,7 @@ This is not a generic paraphraser. It is an editorial workflow with explicit evi
 - **Edits for the section's real job**, whether the passage is an abstract, theory section, method, result, discussion, rebuttal, cover letter, or proposal.
 - **Matches author voice from evidence**, using recurring tendencies in supplied writing samples rather than copying phrases.
 - **Calibrates claims to evidence**, distinguishing description, association, causal inference, interpretation, generalization, and proposal feasibility.
+- **Removes defensive framing**, replacing reviewer-facing disclaimers and evidence-boundary over-signaling with direct, positively scoped claims.
 - **Starts with minimal edits**, then escalates to structural compression only when the user requests it or local changes cannot fix the passage.
 - **Audits its own revision**, reporting `PASS`, `PASS WITH QUERIES`, or `FAIL` for substantial edits.
 
@@ -35,15 +36,18 @@ This is not a generic paraphraser. It is an editorial workflow with explicit evi
 
 > In recent years, algorithmic decision-making has attracted increasing attention and has become a crucial component of the rapidly evolving digital landscape. Our comprehensive analysis clearly demonstrates that the proposed intervention is highly effective and has broad implications for organizations.
 
-### After, when no supporting results are supplied
+### After
 
-> Organizations increasingly use algorithmic systems to support decisions. This study evaluates the proposed intervention, but the available passage does not provide the results needed to characterize its effectiveness or organizational implications.
+> This study examines an intervention for organizational algorithmic decision-making. Our analysis suggests that the intervention is effective and may have implications for organizational practice.
 
 ### What changed
 
 - Removed generic importance framing and empty intensifiers.
-- Replaced unsupported effectiveness and generalization claims with an explicit evidence query.
+- Calibrated `clearly demonstrates`, `highly effective`, and `broad implications` without erasing the original result direction.
+- Kept editorial process language out of the manuscript.
 - Did not invent a result, effect size, mechanism, citation, or population.
+
+**Author query, separate from the manuscript:** Add the primary outcome, evaluation context, and effect estimate if available. Without these details, the effectiveness and organizational-implication claims remain underspecified.
 
 The point is not to make the paragraph sound less like AI. The point is to make every sentence earn its claim.
 
@@ -59,6 +63,8 @@ Evidence scope + preservation ledger
 Information-value and section-function review
       ↓
 Minimal language revision
+      ↓
+Anti-defensive pass
       ↓
 Independent before/after validation
       ↓
@@ -94,7 +100,7 @@ To update an existing clone:
 git -C ~/.codex/skills/academic-humanizer pull --ff-only
 ```
 
-You can also download the ready-to-install ZIP from the [latest release](https://github.com/thejaytang/academic-humanizer/releases/tag/v1.1.0).
+You can also download the ready-to-install ZIP from the [latest release](https://github.com/thejaytang/academic-humanizer/releases/tag/v1.2.0).
 
 ## Useful prompts
 
@@ -142,7 +148,7 @@ python3 tests/validate_package.py
 
 The test verifies the skill manifest, required resources, invocation metadata, bilingual README links, provenance links, and unfinished placeholders. GitHub Actions runs the same check on every push and pull request.
 
-The repository also includes [behavioral acceptance cases](tests/behavior-cases.md) for semantic preservation, claim calibration, section-aware editing, voice matching, and structural compression. These cases specify the expected invariants without pretending that a static test can measure prose quality by keyword count.
+The repository also includes [behavioral acceptance cases](tests/behavior-cases.md) for semantic preservation, claim calibration, anti-defensive editing, section-aware editing, voice matching, and structural compression. These cases specify the expected invariants without pretending that a static test can measure prose quality by keyword count.
 
 ## Repository structure
 
@@ -171,6 +177,13 @@ This implementation combines and substantially reorganizes ideas from two MIT-li
 2. [thejaytang/academic-ai-style-auditor at `b909f82`](https://github.com/thejaytang/academic-ai-style-auditor/tree/b909f82df7d43ca04370f9215f6bac3a648141e3), the author's earlier Codex skill. It contributed the paragraph-level audit model, severity and confidence judgments, evidence-based diagnosis, and false-positive controls.
 
 The present version adds an editing contract, evidence-scope classification, preservation ledger, information-value gate, section-specific rules, proposition-level semantic checks, cross-artifact consistency checks, and independent validation.
+
+The anti-defensive layer additionally draws on:
+
+3. [Worigin0314/academic-defensive-writing-auditor at `89f26b8`](https://github.com/Worigin0314/academic-defensive-writing-auditor/tree/89f26b8a7f8149e6458f657010d354587d42cfe9), particularly its distinction between necessary caveats and reviewer-facing defensiveness, plus its treatment of evidence-boundary over-signaling.
+4. [Kiterlin/anti-defensive-writing at `db4cf52`](https://github.com/Kiterlin/anti-defensive-writing/tree/db4cf529cef0fe311e314a3f21c348f655942d9d), particularly its direct-claim and positive-scope rewriting principles.
+
+These ideas are constrained here by an explicit integrity backstop: anti-defensive editing may remove apology and imagined-reviewer framing, but it may not hide unfavorable findings, null results, contradictions, rival explanations, or material limitations.
 
 This is an independent derivative implementation, not an official OpenAI project or an official AIScientists-Dev release.
 

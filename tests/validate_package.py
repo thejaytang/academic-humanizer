@@ -55,6 +55,10 @@ for name, readme in (("README.md", english), ("README.zh-CN.md", chinese)):
           f"{name} must attribute AIScientists-Dev/academic-humanizer")
     check("thejaytang/academic-ai-style-auditor" in readme,
           f"{name} must attribute thejaytang/academic-ai-style-auditor")
+    check("Worigin0314/academic-defensive-writing-auditor" in readme,
+          f"{name} must attribute Worigin0314/academic-defensive-writing-auditor")
+    check("Kiterlin/anti-defensive-writing" in readme,
+          f"{name} must attribute Kiterlin/anti-defensive-writing")
 
 all_text = "\n".join(
     path.read_text(encoding="utf-8")

@@ -2,7 +2,7 @@
 
 These examples demonstrate the editing decisions, not a promise that every passage should be made shorter or more assertive. Each revision is constrained by the evidence shown in the example.
 
-## 1. Abstract: remove unsupported promotion
+## 1. Abstract: calibrate without writing the audit into the manuscript
 
 ### Before
 
@@ -10,17 +10,39 @@ These examples demonstrate the editing decisions, not a promise that every passa
 
 ### After
 
-> Organizations increasingly use algorithmic systems to support decisions. This study evaluates the proposed intervention, but the available passage does not provide the results needed to characterize its effectiveness or organizational implications.
+> This study examines an intervention for organizational algorithmic decision-making. Our analysis suggests that the intervention is effective and may have implications for organizational practice.
 
 ### Why
 
-- The first sentence now names the research setting instead of praising its importance.
-- The second sentence preserves the study purpose but does not invent the missing result.
-- The unsupported effectiveness and generalization claims become an explicit evidence gap.
+- The first sentence names the research setting instead of praising its importance.
+- The second sentence preserves the original result direction while calibrating certainty and breadth.
+- No audit commentary or evidence-gap language is inserted into the manuscript.
+
+**Author query, separate from the manuscript:** Add the primary outcome, evaluation context, and effect estimate if available. Without these details, the effectiveness and organizational-implication claims remain underspecified.
 
 Validation: `PASS WITH QUERIES`, because the author must supply the relevant results before a stronger abstract claim is warranted.
 
-## 2. Results: preserve every quantitative invariant
+## 2. Defensive result framing: report the result before the boundary
+
+### Before
+
+> Although the gain is only 0.8 percentage points, the result remains encouraging given the challenging distribution-shift setting, and we emphasize that we do not claim universal robustness.
+
+### After
+
+> Accuracy increases by 0.8 percentage points under the evaluated distribution shift.
+
+### Why
+
+- Removes apology-like framing, promotional compensation, and an uninvited universal claim.
+- Keeps the observed magnitude and evaluation condition.
+- Does not rename the local result as general robustness.
+
+If the untested generalization materially affects interpretation, state it once in the Limitations section rather than attaching it to every result.
+
+Validation: `PASS` when the original result source confirms the magnitude and setting.
+
+## 3. Results: preserve every quantitative invariant
 
 ### Before
 
@@ -42,7 +64,7 @@ The revision removes `proving` and the unsupported subgroup generalization witho
 
 Validation: `PASS WITH QUERIES`, because the cross-segment claim requires subgroup evidence.
 
-## 3. Literature review: replace citation dumping with relationships
+## 4. Literature review: replace citation dumping with relationships
 
 ### Before
 
@@ -58,7 +80,7 @@ The revision improves cohesion without pretending to know what the cited studies
 
 Validation: `PASS WITH QUERIES`.
 
-## 4. Methods: keep functional passive voice
+## 5. Methods: keep functional passive voice
 
 ### Before
 
@@ -74,7 +96,7 @@ No edit is warranted. The passive construction keeps attention on the procedure,
 
 Validation: `PASS`.
 
-## 5. Structural compression: remove low-value repetition, not boundaries
+## 6. Structural compression: remove low-value repetition, not boundaries
 
 ### Before
 

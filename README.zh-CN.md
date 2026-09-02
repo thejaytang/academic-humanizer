@@ -11,7 +11,7 @@
 
 <p align="center">
   <a href="https://github.com/thejaytang/academic-humanizer/actions/workflows/validate.yml"><img src="https://github.com/thejaytang/academic-humanizer/actions/workflows/validate.yml/badge.svg" alt="Validation"></a>
-  <a href="https://github.com/thejaytang/academic-humanizer/releases/tag/v1.1.0"><img src="https://img.shields.io/badge/release-v1.1.0-2ea44f" alt="v1.1.0"></a>
+  <a href="https://github.com/thejaytang/academic-humanizer/releases/tag/v1.2.0"><img src="https://img.shields.io/badge/release-v1.2.0-2ea44f" alt="v1.2.0"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="MIT License"></a>
   <img src="https://img.shields.io/badge/Codex-skill-111827" alt="Codex skill">
 </p>
@@ -26,6 +26,7 @@
 - **按照章节职责编辑**：分别处理摘要、引言、文献综述、理论、方法、结果、讨论、结论、回复信、投稿信和研究计划。
 - **基于证据匹配作者 voice**：从用户提供的写作样本中提取稳定倾向，而不是复制句子。
 - **校准 claim 与 evidence**：区分描述、相关、因果推断、机制解释、外推和 proposal feasibility。
+- **消除防御性表达**：把 reviewer-facing disclaimer、重复 caveat 和 evidence-boundary over-signaling 改为直接、正向限定的 claim。
 - **默认 minimal edits**：只在用户要求或局部修改无法解决问题时进行结构性压缩。
 - **独立复核修改结果**：对重要修改输出 `PASS`、`PASS WITH QUERIES` 或 `FAIL`。
 
@@ -35,15 +36,18 @@
 
 > In recent years, algorithmic decision-making has attracted increasing attention and has become a crucial component of the rapidly evolving digital landscape. Our comprehensive analysis clearly demonstrates that the proposed intervention is highly effective and has broad implications for organizations.
 
-### 修改后，原文没有提供支持性结果
+### 修改后
 
-> Organizations increasingly use algorithmic systems to support decisions. This study evaluates the proposed intervention, but the available passage does not provide the results needed to characterize its effectiveness or organizational implications.
+> This study examines an intervention for organizational algorithmic decision-making. Our analysis suggests that the intervention is effective and may have implications for organizational practice.
 
 ### 修改逻辑
 
 - 删除泛化的重要性陈述和空洞强化词。
-- 不保留缺乏证据支持的 effectiveness 与 generalization 强声明。
-- 明确指出证据缺口，不虚构结果、effect size、机制、引文或样本范围。
+- 校准 `clearly demonstrates`、`highly effective` 和 `broad implications`，但不抹去原文的结果方向。
+- 不把 evidence audit 或编辑过程语言写入稿件。
+- 不虚构结果、effect size、机制、引文或样本范围。
+
+**Author query，与修改稿分开：** 如果资料允许，请补充主要 outcome、evaluation context 和 effect estimate。在缺少这些信息时，effectiveness 与 organizational-implication claims 仍然不够具体。
 
 重点不是让文本“看起来不像 AI”，而是让每个 claim 都有资格出现在稿件中。
 
@@ -59,6 +63,8 @@
 检查信息价值与 section function
       ↓
 实施最小有效修改
+      ↓
+执行 anti-defensive pass
       ↓
 独立比较 before/after
       ↓
@@ -94,7 +100,7 @@ git clone https://github.com/thejaytang/academic-humanizer.git ~/.codex/skills/a
 git -C ~/.codex/skills/academic-humanizer pull --ff-only
 ```
 
-也可以从 [最新 Release](https://github.com/thejaytang/academic-humanizer/releases/tag/v1.1.0) 下载可直接安装的 ZIP。
+也可以从 [最新 Release](https://github.com/thejaytang/academic-humanizer/releases/tag/v1.2.0) 下载可直接安装的 ZIP。
 
 ## 常用调用方式
 
@@ -140,7 +146,7 @@ python3 tests/validate_package.py
 
 该测试检查 skill manifest、必要资源、调用 metadata、双语 README 链接、来源链接和未完成占位符。GitHub Actions 会在每次 push 和 pull request 时运行同一检查。
 
-[行为验收案例](tests/behavior-cases.md) 进一步定义了语义保持、claim calibration、section-aware editing、voice matching 和 structural compression 的预期不变量。静态测试不会用关键词数量冒充语言质量评估。
+[行为验收案例](tests/behavior-cases.md) 进一步定义了语义保持、claim calibration、anti-defensive editing、section-aware editing、voice matching 和 structural compression 的预期不变量。静态测试不会用关键词数量冒充语言质量评估。
 
 ## 仓库结构
 
@@ -169,6 +175,13 @@ academic-humanizer/
 2. [thejaytang/academic-ai-style-auditor at `b909f82`](https://github.com/thejaytang/academic-ai-style-auditor/tree/b909f82df7d43ca04370f9215f6bac3a648141e3)：作者此前的 Codex skill。本项目吸收了逐段审计、severity/confidence 判断、基于证据的诊断和 false-positive controls。
 
 新版进一步增加了 editing contract、evidence-scope classification、preservation ledger、信息价值闸门、section-specific rules、命题级语义检查、跨 artifact 一致性检查和独立 validation。
+
+anti-defensive 层还参考了：
+
+3. [Worigin0314/academic-defensive-writing-auditor at `89f26b8`](https://github.com/Worigin0314/academic-defensive-writing-auditor/tree/89f26b8a7f8149e6458f657010d354587d42cfe9)：主要吸收 necessary caveat 与 reviewer-facing defensiveness 的区分，以及 evidence-boundary over-signaling 检查。
+4. [Kiterlin/anti-defensive-writing at `db4cf52`](https://github.com/Kiterlin/anti-defensive-writing/tree/db4cf529cef0fe311e314a3f21c348f655942d9d)：主要吸收 direct-claim 与 positive-scope rewriting 原则。
+
+这些原则受到明确的 integrity backstop 约束：可以删除作者的道歉式表达和 imagined-reviewer framing，但不得隐藏不利结果、null results、矛盾证据、rival explanations 或实质性限制。
 
 这是一个独立的衍生实现，不是 OpenAI 官方项目，也不是 AIScientists-Dev 的官方发行版本。
 

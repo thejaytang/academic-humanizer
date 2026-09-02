@@ -119,6 +119,83 @@ Remove drafting residue, placeholder phrasing, unexplained meta-commentary, and 
 
 Do not remove legitimate methodological reflexivity or preregistered process descriptions.
 
+### 10. Defensive academic writing
+
+Classify each candidate as `NECESSARY_CAVEAT`, `DEFENSIVE`, `MIXED`, or `CLEAN`. Diagnose its rhetorical function, not the presence of a cue word.
+
+#### Reviewer-facing prebuttal
+
+The manuscript anticipates an objection before advancing its own claim: `one might argue`, `to avoid misunderstanding`, `we emphasize that`, or `a potential concern is`.
+
+Default repair: state the technical fact or supported claim directly. Retain the objection only when it is an actual rival explanation or a necessary part of the argument.
+
+#### Repeated non-claim disclaimers
+
+The prose repeatedly explains what the paper does not claim, prove, cover, or imply.
+
+Default repair: state the supported claim positively and express its scope once. Keep a negation when the distinction itself is substantive.
+
+#### Caveat stacking
+
+Several hedges, concessive clauses, and scope markers surround one claim and make the author sound unsure beyond the evidence.
+
+Default repair: lead with the claim, keep the exact uncertainty the design requires, and retain at most one locally necessary boundary. Relocate broader limitations when appropriate.
+
+#### Result excuses
+
+The author calls a weak result `encouraging`, blames task difficulty without diagnostics, or explains a shortfall before reporting it.
+
+Default repair: report the result first. Explain it only when the manuscript supplies evidence for the explanation. Never conceal the unfavorable result.
+
+#### Omitted-experiment defense
+
+The manuscript argues with an imagined reviewer about why a comparison or experiment was not performed.
+
+Default repair: describe the evaluation protocol or state a material omission once as a limitation. Do not declare a missing test unnecessary without support.
+
+#### Fairness self-defense
+
+The text asserts that a comparison is `fair` instead of describing the controlled design.
+
+Default repair: name the shared backbone, sample, budget, preprocessing, or evaluation rule directly.
+
+#### Evidence-boundary over-signaling
+
+The manuscript repeatedly says that evidence supports X but does not establish Y, even when Y is not the paper's claim.
+
+Default repair: write the bounded positive claim, such as `In the evaluated setting, X`. Mention an untested generalization once only if it materially affects interpretation.
+
+#### Legalistic or process-facing prose
+
+The manuscript includes long lists of non-claims, editorial placeholders, evidence-audit commentary, or statements such as `the available passage does not provide...`.
+
+Default repair: remove editorial process language from the manuscript. Put unresolved support in a separate author query.
+
+#### Promotional compensation
+
+Strong adjectives compensate for a weak or uncertain result: `compelling`, `encouraging`, `highly effective`, `robust`, or `comprehensive` without a measurement or defined property.
+
+Default repair: report the measurement or named property. If it is unavailable, calibrate the existing proposition and query the missing anchor separately.
+
+#### Redundant automatic summary
+
+`Taken together`, `overall`, or `these results demonstrate` repeats the preceding result without adding a specific inference.
+
+Default repair: delete it or state the one warranted synthesis.
+
+#### Placement test
+
+- Abstract and contribution statements should establish the contribution before qualifications.
+- Results should report the estimate and uncertainty before explanation.
+- Discussion should address supported alternatives and implications without sounding like a rebuttal.
+- Limitations should contain material boundaries once, not repeat them throughout the paper.
+- Conclusions should preserve a boundary only when omitting it would make the takeaway misleading.
+- Rebuttals may address reviewer objections explicitly because that is their section function.
+
+#### Integrity backstop
+
+Anti-defensive editing fails if it deletes, obscures, or reframes away an unfavorable result, null result, contradiction, rival explanation, identification assumption, ethical limit, or limitation that changes interpretation. Remove apology and imagined-reviewer framing, not scientific information.
+
 ## False-positive controls
 
 Preserve when functional and field-appropriate:
@@ -177,6 +254,8 @@ Compare the original and revision directly:
 - no new generic or mechanical phrasing;
 - requested voice and venue features are actually evidenced.
 - key numbers, units, sample definitions, result descriptions, and citation identities agree across every supplied artifact that was actually checked.
+- no editorial query or evidence-audit commentary appears inside the revised manuscript.
+- defensive wrappers are removed while necessary caveats, negative/null results, rival explanations, and interpretive boundaries remain intact.
 
 Assign the final status:
 

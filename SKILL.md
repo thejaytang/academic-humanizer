@@ -1,6 +1,6 @@
 ---
 name: academic-humanizer
-description: Revise or audit academic manuscripts, theses, abstracts, rebuttals, cover letters, and research proposals for clear, concise, author-consistent scholarly prose. Use when Codex should prioritize information for readers, make minimal evidence-bound edits, restructure paragraphs, match an author's voice or a target venue, calibrate claims to supplied evidence, restore section function, or independently validate a revision. Do not use for detector evasion, authorship attribution, pure translation, or inventing facts and citations.
+description: Revise or audit academic manuscripts, theses, abstracts, rebuttals, cover letters, and research proposals for clear, concise, author-consistent scholarly prose. Use when Codex should prioritize information, remove defensive or reviewer-facing framing, make minimal evidence-bound edits, restructure paragraphs, match an author's voice or target venue, calibrate claims to supplied evidence, restore section function, or independently validate a revision. Do not use for detector evasion, authorship attribution, pure translation, hiding unfavorable findings, or inventing facts and citations.
 license: MIT
 ---
 
@@ -148,6 +148,31 @@ When support is missing, choose the least invasive valid action:
 
 Never fabricate a number, citation, analysis, mechanism, robustness result, limitation, author preference, or venue requirement.
 
+## Remove defensive framing without weakening the evidence
+
+Use a claim-forward, evidence-bound structure:
+
+`positive claim -> evidence -> one material boundary`
+
+Avoid writing as if negotiating with an imagined reviewer. For each apparent caveat, disclaimer, prebuttal, apology, or self-limitation, classify it before editing:
+
+- **Necessary caveat**: changes validity, interpretation, scope, ethics, safety, or methodological transparency. Keep it, state it once, and place it where readers need it.
+- **Defensive**: mainly anticipates criticism, repeats what the paper does not claim, excuses a result, or signals the evidence boundary without adding information. Delete or positively reframe it.
+- **Mixed**: combines a real boundary with reviewer-facing rhetoric. Preserve the boundary and remove the defensive wrapper.
+- **Clean**: advances the argument directly. Leave it alone.
+
+Prefer positive scope statements. State what the study examines, estimates, observes, supports, or applies to before stating what it does not establish. A negative formulation is appropriate only when the negation itself is a result, a necessary distinction, a safety constraint, or a direct response in a rebuttal.
+
+Keep the manuscript and the editorial channel separate:
+
+- The revised manuscript must not say `the passage does not provide`, `the available evidence is insufficient`, `citation needed`, or similar process language unless that statement is itself part of the scholarly argument.
+- Put missing-evidence notes, source-verification needs, and meaning-dependent decisions in a separate **Author queries** section.
+- In **Text-only** mode, lack of a visible evidence anchor does not prove the source claim false. Preserve its substantive direction, calibrate unjustified certainty or breadth, and query the missing support separately.
+
+Do not replace defensiveness with promotion. Do not hide or downplay unfavorable comparisons, negative or null results, contradictory evidence, rival explanations, real limitations, or failed robustness checks when they affect interpretation. Reframe authorial apology; preserve the scientific fact.
+
+For a detailed defensive-writing taxonomy and placement rules, read [references/rubric.md](references/rubric.md).
+
 ## Independent validation gate
 
 After revising, audit the before/after text as if reviewing someone else's edit. Do not assume the rewrite is correct.
@@ -163,6 +188,7 @@ Check:
 7. **Naturalness**: no new formulaic transitions, synonym cycling, choppy simplification, generic evaluation, or uniform cadence.
 8. **Document consistency**: terminology, abbreviations, notation, tense, person, and cross-references remain coherent.
 9. **Cross-artifact consistency**: when the relevant sources are available, compare key numbers, units, sample definitions, table/figure statements, and citation identities across the abstract, main text, tables, figures, appendices, and response materials. Report what was actually checked.
+10. **Anti-defensive regression**: no author query, audit note, imagined reviewer objection, repeated disclaimer, result excuse, or unnecessary self-limitation has entered the manuscript; every necessary caveat and unfavorable finding still survives.
 
 If a check fails, repair and rerun the affected checks. If repair requires evidence or author judgment not available, do not guess; return an explicit unresolved query.
 
@@ -174,7 +200,7 @@ For ordinary polishing, return:
 
 1. revised text;
 2. a concise change note;
-3. unresolved author queries, only if any;
+3. unresolved author queries in a clearly separate section, only if any;
 4. preservation statement covering numbers, citations, equations, and substantive claims.
 
 For audit mode, return a compact paragraph table with `location`, `function`, `severity`, `confidence`, `evidence`, `diagnosis`, and `minimal action`. Quote only the words needed to identify an issue.

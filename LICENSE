@@ -2,6 +2,7 @@ MIT License
 
 Copyright (c) 2026 thejaytang
 Copyright (c) 2026 AIScientists-Dev
+Copyright (c) 2026 Kiterlin
 
 This project incorporates and reorganizes concepts from:
 
@@ -9,6 +10,10 @@ This project incorporates and reorganizes concepts from:
   https://github.com/AIScientists-Dev/academic-humanizer
 - thejaytang/academic-ai-style-auditor
   https://github.com/thejaytang/academic-ai-style-auditor
+- Worigin0314/academic-defensive-writing-auditor
+  https://github.com/Worigin0314/academic-defensive-writing-auditor
+- Kiterlin/anti-defensive-writing
+  https://github.com/Kiterlin/anti-defensive-writing
 
 The AIScientists-Dev source notes that it builds on "humanizer" by blader
 (https://github.com/blader/humanizer, MIT) and adopts standards from ARMS
