@@ -11,7 +11,7 @@
 
 <p align="center">
   <a href="https://github.com/thejaytang/academic-humanizer/actions/workflows/validate.yml"><img src="https://github.com/thejaytang/academic-humanizer/actions/workflows/validate.yml/badge.svg" alt="Validation"></a>
-  <a href="https://github.com/thejaytang/academic-humanizer/releases/tag/v1.2.0"><img src="https://img.shields.io/badge/release-v1.2.0-2ea44f" alt="v1.2.0"></a>
+  <a href="https://github.com/thejaytang/academic-humanizer/releases/tag/v1.2.1"><img src="https://img.shields.io/badge/release-v1.2.1-2ea44f" alt="v1.2.1"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="MIT License"></a>
   <img src="https://img.shields.io/badge/Codex-skill-111827" alt="Codex skill">
 </p>
@@ -30,26 +30,61 @@
 - **默认 minimal edits**：只在用户要求或局部修改无法解决问题时进行结构性压缩。
 - **独立复核修改结果**：对重要修改输出 `PASS`、`PASS WITH QUERIES` 或 `FAIL`。
 
-## 快速示例
+## 修改示例
 
-### 修改前
+下面三个案例分别展示三种编辑判断：删除防御性 framing、在不虚构证据的前提下压缩模板化表达，以及识别已经严谨、无需改写的段落。
 
-> In recent years, algorithmic decision-making has attracted increasing attention and has become a crucial component of the rapidly evolving digital landscape. Our comprehensive analysis clearly demonstrates that the proposed intervention is highly effective and has broad implications for organizations.
+### 1. Results：删除防御性表达，但不隐藏限制
 
-### 修改后
+#### 原文
 
-> This study examines an intervention for organizational algorithmic decision-making. Our analysis suggests that the intervention is effective and may have implications for organizational practice.
+> Although the improvement is only 1.8 percentage points, the result remains encouraging given the challenging evaluation environment. The intervention increased task completion from 66.6% in the control group to 68.4% in the treatment group (difference = 1.8 percentage points, 95% CI [0.4, 3.2], p = .014). However, we emphasize that we do not claim that the intervention is universally effective, and it should be noted that no measurable improvement was observed for 30-day retention (p = .61). This null result may potentially reflect the relatively short observation period, although the available evidence cannot establish that explanation.
 
-### 修改逻辑
+#### 修改后
 
-- 删除泛化的重要性陈述和空洞强化词。
-- 校准 `clearly demonstrates`、`highly effective` 和 `broad implications`，但不抹去原文的结果方向。
-- 不把 evidence audit 或编辑过程语言写入稿件。
-- 不虚构结果、effect size、机制、引文或样本范围。
+> The intervention increased task completion from 66.6% in the control group to 68.4% in the treatment group (difference = 1.8 percentage points, 95% CI [0.4, 3.2], p = .014). No measurable improvement was observed for 30-day retention (p = .61). One possible explanation for this null result is the relatively short observation period, although this mechanism was not tested.
 
-**Author query，与修改稿分开：** 如果资料允许，请补充主要 outcome、evaluation context 和 effect estimate。在缺少这些信息时，effectiveness 与 organizational-implication claims 仍然不够具体。
+#### 修改理由
 
-重点不是让文本“看起来不像 AI”，而是让每个 claim 都有资格出现在稿件中。
+- 删除 `only`、`encouraging` 和 `challenging evaluation environment` 等评价性 framing，让结果本身先说话。
+- 删除关于 universal effectiveness 的预防性辩解。原文报告的适用范围和 null result 已经构成清晰边界。
+- 保留全部 effect estimate、confidence interval、p-value 和不利的 retention result。
+- 保留短观察期这一解释，同时准确说明该机制尚未经过检验。
+
+### 2. Introduction：以具体贡献替代宣传式模板
+
+#### 原文
+
+> In recent years, explainable artificial intelligence has attracted increasing attention and has become a crucial component of the rapidly evolving digital landscape. Numerous studies have explored this complex and multifaceted topic [3, 5, 7, 11]. Nevertheless, important challenges remain, and existing approaches fail to provide a comprehensive understanding of how explanations influence managerial decisions. To the best of our knowledge, this study is the first to develop a novel framework that bridges this critical gap. By shedding light on the intricate relationship between explanation quality and managerial trust, our work has broad implications for organizations and paves the way for a new paradigm in human–AI collaboration.
+
+#### 修改后
+
+> Prior research examines explainable AI and its role in managerial decision-making [3, 5, 7, 11], but it has not fully explained how explanation quality shapes managerial trust. We develop a framework for analyzing this relationship and its implications for human–AI collaboration.
+
+#### 修改理由
+
+- 保留引文，以及 explainable AI、explanation quality 与 managerial trust 之间的实质关系。
+- 删除泛化的背景铺陈、空洞强化词，以及 `critical gap`、`new paradigm` 等宣传性表达。
+- 删除未经核实的 `first` claim，而不是将其弱化为另一种模糊的 novelty 套话。只有 novelty search 能够支持时才应恢复。
+- 不虚构研究发现。发表前应核查这些引文是否支持所述 gap，并在原稿提供依据时写明 framework 的具体理论增量。
+
+### 3. Discussion：保留已经校准良好的段落
+
+#### 原文
+
+> Participants were recruited from three public hospitals between January and June 2025. Because enrollment was limited to patients who could provide informed consent, the sample does not represent patients requiring emergency treatment or intensive care. The estimated association between treatment adherence and 90-day readmission was β = −0.42 (95% CI [−0.67, −0.17], p = .001), but the observational design does not identify a causal effect. Adjustment for baseline severity reduced the estimate to β = −0.39, while excluding patients with incomplete medication records produced β = −0.41. These analyses support the stability of the association within the sampled population, although unmeasured confounding remains relevant to its interpretation.
+
+#### 修改后
+
+> Participants were recruited from three public hospitals between January and June 2025. Because enrollment was limited to patients who could provide informed consent, the sample does not represent patients requiring emergency treatment or intensive care. The estimated association between treatment adherence and 90-day readmission was β = −0.42 (95% CI [−0.67, −0.17], p = .001), but the observational design does not identify a causal effect. Adjustment for baseline severity reduced the estimate to β = −0.39, while excluding patients with incomplete medication records produced β = −0.41. These analyses support the stability of the association within the sampled population, although unmeasured confounding remains relevant to its interpretation.
+
+#### 修改理由
+
+- 不做修改，因为每一处限制都承担了实质性的推断功能。
+- 保留功能性的 passive voice、样本外推边界、非因果解释、robustness results 和 unmeasured-confounding limitation。
+- 体现该 skill 的停止规则：minimal editing 有时意味着让成熟的学术表达保持原样。
+
+重点不是让段落“看起来不像 AI”，而是只在证据和 section function 支持修改时改善文本。
 
 更多内容见 [before/after 示例](examples/before-after.md) 和 [行为验收案例](tests/behavior-cases.md)。
 
@@ -100,7 +135,7 @@ git clone https://github.com/thejaytang/academic-humanizer.git ~/.codex/skills/a
 git -C ~/.codex/skills/academic-humanizer pull --ff-only
 ```
 
-也可以从 [最新 Release](https://github.com/thejaytang/academic-humanizer/releases/tag/v1.2.0) 下载可直接安装的 ZIP。
+也可以从 [最新 Release](https://github.com/thejaytang/academic-humanizer/releases/tag/v1.2.1) 下载可直接安装的 ZIP。
 
 ## 常用调用方式
 

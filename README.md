@@ -11,7 +11,7 @@
 
 <p align="center">
   <a href="https://github.com/thejaytang/academic-humanizer/actions/workflows/validate.yml"><img src="https://github.com/thejaytang/academic-humanizer/actions/workflows/validate.yml/badge.svg" alt="Validation"></a>
-  <a href="https://github.com/thejaytang/academic-humanizer/releases/tag/v1.2.0"><img src="https://img.shields.io/badge/release-v1.2.0-2ea44f" alt="v1.2.0"></a>
+  <a href="https://github.com/thejaytang/academic-humanizer/releases/tag/v1.2.1"><img src="https://img.shields.io/badge/release-v1.2.1-2ea44f" alt="v1.2.1"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="MIT License"></a>
   <img src="https://img.shields.io/badge/Codex-skill-111827" alt="Codex skill">
 </p>
@@ -30,26 +30,61 @@ This is not a generic paraphraser. It is an editorial workflow with explicit evi
 - **Starts with minimal edits**, then escalates to structural compression only when the user requests it or local changes cannot fix the passage.
 - **Audits its own revision**, reporting `PASS`, `PASS WITH QUERIES`, or `FAIL` for substantial edits.
 
-## Quick example
+## Before-and-after examples
 
-### Before
+These examples test three different editorial decisions: removing defensive framing, compressing generic academic prose without inventing evidence, and recognizing when a rigorous paragraph should remain unchanged.
 
-> In recent years, algorithmic decision-making has attracted increasing attention and has become a crucial component of the rapidly evolving digital landscape. Our comprehensive analysis clearly demonstrates that the proposed intervention is highly effective and has broad implications for organizations.
+### 1. Results: remove defensive framing without hiding limitations
 
-### After
+#### Original
 
-> This study examines an intervention for organizational algorithmic decision-making. Our analysis suggests that the intervention is effective and may have implications for organizational practice.
+> Although the improvement is only 1.8 percentage points, the result remains encouraging given the challenging evaluation environment. The intervention increased task completion from 66.6% in the control group to 68.4% in the treatment group (difference = 1.8 percentage points, 95% CI [0.4, 3.2], p = .014). However, we emphasize that we do not claim that the intervention is universally effective, and it should be noted that no measurable improvement was observed for 30-day retention (p = .61). This null result may potentially reflect the relatively short observation period, although the available evidence cannot establish that explanation.
 
-### What changed
+#### Revised
 
-- Removed generic importance framing and empty intensifiers.
-- Calibrated `clearly demonstrates`, `highly effective`, and `broad implications` without erasing the original result direction.
-- Kept editorial process language out of the manuscript.
-- Did not invent a result, effect size, mechanism, citation, or population.
+> The intervention increased task completion from 66.6% in the control group to 68.4% in the treatment group (difference = 1.8 percentage points, 95% CI [0.4, 3.2], p = .014). No measurable improvement was observed for 30-day retention (p = .61). One possible explanation for this null result is the relatively short observation period, although this mechanism was not tested.
 
-**Author query, separate from the manuscript:** Add the primary outcome, evaluation context, and effect estimate if available. Without these details, the effectiveness and organizational-implication claims remain underspecified.
+#### Why
 
-The point is not to make the paragraph sound less like AI. The point is to make every sentence earn its claim.
+- Removed evaluative framing such as `only`, `encouraging`, and `challenging evaluation environment` so the result leads.
+- Removed the pre-emptive disclaimer about universal effectiveness; the reported scope and null result already set the boundary.
+- Preserved every effect estimate, confidence interval, p-value, and the unfavorable retention result.
+- Retained the short-observation hypothesis while stating precisely that it was not tested.
+
+### 2. Introduction: replace promotional templates with a concrete contribution
+
+#### Original
+
+> In recent years, explainable artificial intelligence has attracted increasing attention and has become a crucial component of the rapidly evolving digital landscape. Numerous studies have explored this complex and multifaceted topic [3, 5, 7, 11]. Nevertheless, important challenges remain, and existing approaches fail to provide a comprehensive understanding of how explanations influence managerial decisions. To the best of our knowledge, this study is the first to develop a novel framework that bridges this critical gap. By shedding light on the intricate relationship between explanation quality and managerial trust, our work has broad implications for organizations and paves the way for a new paradigm in human–AI collaboration.
+
+#### Revised
+
+> Prior research examines explainable AI and its role in managerial decision-making [3, 5, 7, 11], but it has not fully explained how explanation quality shapes managerial trust. We develop a framework for analyzing this relationship and its implications for human–AI collaboration.
+
+#### Why
+
+- Preserved the citations and the substantive relationship among explainable AI, explanation quality, and managerial trust.
+- Removed generic scene-setting, empty intensifiers, and promotional phrases such as `critical gap` and `new paradigm`.
+- Removed the unverified `first` claim instead of weakening it into another vague novelty formula. It can be restored only if a novelty search supports it.
+- Did not invent findings. Before publication, the cited sources should be checked against the stated gap, and the framework's specific theoretical increment should be named if the manuscript provides it.
+
+### 3. Discussion: preserve a paragraph that is already well calibrated
+
+#### Original
+
+> Participants were recruited from three public hospitals between January and June 2025. Because enrollment was limited to patients who could provide informed consent, the sample does not represent patients requiring emergency treatment or intensive care. The estimated association between treatment adherence and 90-day readmission was β = −0.42 (95% CI [−0.67, −0.17], p = .001), but the observational design does not identify a causal effect. Adjustment for baseline severity reduced the estimate to β = −0.39, while excluding patients with incomplete medication records produced β = −0.41. These analyses support the stability of the association within the sampled population, although unmeasured confounding remains relevant to its interpretation.
+
+#### Revised
+
+> Participants were recruited from three public hospitals between January and June 2025. Because enrollment was limited to patients who could provide informed consent, the sample does not represent patients requiring emergency treatment or intensive care. The estimated association between treatment adherence and 90-day readmission was β = −0.42 (95% CI [−0.67, −0.17], p = .001), but the observational design does not identify a causal effect. Adjustment for baseline severity reduced the estimate to β = −0.39, while excluding patients with incomplete medication records produced β = −0.41. These analyses support the stability of the association within the sampled population, although unmeasured confounding remains relevant to its interpretation.
+
+#### Why
+
+- Made no change because every limitation performs a substantive inferential function.
+- Preserved the functional passive voice, population boundary, noncausal interpretation, robustness results, and unmeasured-confounding limitation.
+- Demonstrates the skill's stopping rule: minimal editing sometimes means leaving strong academic prose alone.
+
+The point is not to make a paragraph sound less like AI. The point is to improve the writing only when the evidence and section function justify a change.
 
 See [more before/after examples](examples/before-after.md) and the [behavioral acceptance cases](tests/behavior-cases.md).
 
@@ -100,7 +135,7 @@ To update an existing clone:
 git -C ~/.codex/skills/academic-humanizer pull --ff-only
 ```
 
-You can also download the ready-to-install ZIP from the [latest release](https://github.com/thejaytang/academic-humanizer/releases/tag/v1.2.0).
+You can also download the ready-to-install ZIP from the [latest release](https://github.com/thejaytang/academic-humanizer/releases/tag/v1.2.1).
 
 ## Useful prompts
 

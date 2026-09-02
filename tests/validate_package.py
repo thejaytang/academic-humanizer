@@ -59,6 +59,12 @@ for name, readme in (("README.md", english), ("README.zh-CN.md", chinese)):
           f"{name} must attribute Worigin0314/academic-defensive-writing-auditor")
     check("Kiterlin/anti-defensive-writing" in readme,
           f"{name} must attribute Kiterlin/anti-defensive-writing")
+    check("66.6%" in readme and "30-day retention" in readme,
+          f"{name} must include the defensive-results example")
+    check("[3, 5, 7, 11]" in readme and "managerial trust" in readme,
+          f"{name} must include the introduction example")
+    check("β = −0.42" in readme and "unmeasured confounding" in readme,
+          f"{name} must include the no-change discussion example")
 
 all_text = "\n".join(
     path.read_text(encoding="utf-8")
