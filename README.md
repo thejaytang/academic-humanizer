@@ -1,31 +1,55 @@
-# Academic Humanizer
+<p align="center">
+  <a href="README.md"><img src="https://img.shields.io/badge/English-1f6feb?style=for-the-badge" alt="English"></a>
+  <a href="README.zh-CN.md"><img src="https://img.shields.io/badge/中文-d73a49?style=for-the-badge" alt="中文"></a>
+</p>
 
-An evidence-bound Codex skill for polishing and auditing academic writing while preserving the underlying scholarship.
+<h1 align="center">Academic Humanizer</h1>
 
-Current release: `v1.0.0`
+<p align="center">
+  Evidence-bound academic editing that improves the writing without rewriting the research.
+</p>
 
-`academic-humanizer` improves clarity, concision, paragraph function, authorial voice, and venue fit. It also checks whether claims remain proportional to the evidence supplied with the manuscript. The skill is designed for manuscripts, theses, abstracts, literature reviews, rebuttals, cover letters, and research proposals.
+<p align="center">
+  <a href="https://github.com/thejaytang/academic-humanizer/actions/workflows/validate.yml"><img src="https://github.com/thejaytang/academic-humanizer/actions/workflows/validate.yml/badge.svg" alt="Validation"></a>
+  <a href="https://github.com/thejaytang/academic-humanizer/releases/tag/v1.1.0"><img src="https://img.shields.io/badge/release-v1.1.0-2ea44f" alt="v1.1.0"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="MIT License"></a>
+  <img src="https://img.shields.io/badge/Codex-skill-111827" alt="Codex skill">
+</p>
 
-It is not an authorship detector and is not designed to evade AI-detection or disclosure requirements.
+Academic prose often fails in two opposite ways: it can be polished but empty, or precise but difficult to read. `academic-humanizer` addresses both. It revises manuscripts for clarity, concision, paragraph function, authorial voice, and venue fit while protecting claims, evidence, numbers, citations, equations, and uncertainty.
 
-## 中文简介
+This is not a generic paraphraser. It is an editorial workflow with explicit evidence boundaries and a before/after validation gate.
 
-`academic-humanizer` 是一个面向 Codex 的学术语言润色与审计 skill。它将语言修改、信息价值判断、作者 voice 匹配、目标 venue 匹配、claim-evidence calibration 和修改后独立验证整合为一个流程。
+## Why use it?
 
-核心原则是：改善表达，但不改变研究本身。数字、引文、公式、结果方向、因果强度、研究边界和技术术语均受到 preservation ledger 保护。
+- **Preserves the scholarship** through a ledger of protected claims, numbers, citations, equations, terminology, and scope conditions.
+- **Edits for the section's real job**, whether the passage is an abstract, theory section, method, result, discussion, rebuttal, cover letter, or proposal.
+- **Matches author voice from evidence**, using recurring tendencies in supplied writing samples rather than copying phrases.
+- **Calibrates claims to evidence**, distinguishing description, association, causal inference, interpretation, generalization, and proposal feasibility.
+- **Starts with minimal edits**, then escalates to structural compression only when the user requests it or local changes cannot fix the passage.
+- **Audits its own revision**, reporting `PASS`, `PASS WITH QUERIES`, or `FAIL` for substantial edits.
 
-## Capabilities
+## Quick example
 
-- **Minimal academic editing**: makes the smallest effective revision instead of rewriting correct prose for cosmetic variety.
-- **Information prioritization**: classifies sentences as essential, supporting, procedural, redundant, or misplaced before structural compression.
-- **Section-aware editing**: applies different functional checks to abstracts, introductions, literature reviews, theory, methods, results, discussions, conclusions, rebuttals, cover letters, and proposals.
-- **Claim-evidence calibration**: maps each material claim to its evidence anchor, inference type, scope, and warranted verb.
-- **Author voice matching**: derives recurring style tendencies from supplied author samples without copying distinctive sentences or importing claims.
-- **Venue matching**: distinguishes binding official requirements from provisional stylistic inference.
-- **False-positive controls**: preserves legitimate hedging, passive voice, technical repetition, statistical language, and discipline-specific conventions.
-- **Independent validation**: compares the revision with the original for coverage, protected-content equality, semantic fidelity, consistency, and newly introduced defects.
+### Before
 
-## Workflow
+> In recent years, algorithmic decision-making has attracted increasing attention and has become a crucial component of the rapidly evolving digital landscape. Our comprehensive analysis clearly demonstrates that the proposed intervention is highly effective and has broad implications for organizations.
+
+### After, when no supporting results are supplied
+
+> Organizations increasingly use algorithmic systems to support decisions. This study evaluates the proposed intervention, but the available passage does not provide the results needed to characterize its effectiveness or organizational implications.
+
+### What changed
+
+- Removed generic importance framing and empty intensifiers.
+- Replaced unsupported effectiveness and generalization claims with an explicit evidence query.
+- Did not invent a result, effect size, mechanism, citation, or population.
+
+The point is not to make the paragraph sound less like AI. The point is to make every sentence earn its claim.
+
+See [more before/after examples](examples/before-after.md) and the [behavioral acceptance cases](tests/behavior-cases.md).
+
+## How it works
 
 ```text
 Editing contract
@@ -41,15 +65,84 @@ Independent before/after validation
 PASS | PASS WITH QUERIES | FAIL
 ```
 
-## Modes
+The skill supports five modes:
 
-| Mode | Use when |
+| Mode | Best for |
 |---|---|
-| `Polish` | The user asks to improve or humanize a passage |
-| `Audit` | Diagnosis is needed without rewriting |
-| `Polish + audit` | The text is submission-facing, high-stakes, long, or heavily edited |
-| `Voice profile` | Representative author samples are available |
-| `Structural compression` | The user requests restructuring, shortening, or word-limit reduction |
+| `Polish` | A clean revised passage with minimal edits |
+| `Audit` | Paragraph-level diagnosis without rewriting |
+| `Polish + audit` | Submission-facing or heavily edited material |
+| `Voice profile` | Matching supplied author samples and a target venue |
+| `Structural compression` | Restructuring, shortening, or meeting a word limit |
+
+## Install
+
+```bash
+git clone https://github.com/thejaytang/academic-humanizer.git ~/.codex/skills/academic-humanizer
+```
+
+Start a new Codex turn, then invoke the skill explicitly:
+
+```text
+Use $academic-humanizer to polish this Discussion section with minimal edits.
+Preserve every number, citation, limitation, and causal boundary.
+```
+
+To update an existing clone:
+
+```bash
+git -C ~/.codex/skills/academic-humanizer pull --ff-only
+```
+
+You can also download the ready-to-install ZIP from the [latest release](https://github.com/thejaytang/academic-humanizer/releases/tag/v1.1.0).
+
+## Useful prompts
+
+### Match author voice and venue
+
+```text
+Use $academic-humanizer in Voice profile mode. Infer only recurring features
+supported by these two author samples, then polish the Introduction for the
+target venue. Separate binding venue rules from stylistic inferences.
+```
+
+### Audit without rewriting
+
+```text
+Use $academic-humanizer in Audit mode. Do not rewrite the manuscript. Identify
+section-function failures and claim-evidence mismatches by paragraph, with
+severity, confidence, evidence, and the smallest valid intervention.
+```
+
+### Reduce a word count safely
+
+```text
+Use $academic-humanizer in Structural compression mode to reduce this abstract
+to 200 words. Classify sentences before editing and preserve all results,
+limitations, numbers, citations, and causal boundaries.
+```
+
+## Evidence boundaries
+
+| Scope | What the skill may do |
+|---|---|
+| **Text-only** | Use evidence visible in the passage; flag missing support instead of filling it |
+| **Source-backed** | Check against user-supplied manuscripts, tables, figures, references, and analysis outputs |
+| **Externally verified** | Verify current rules or facts only when authorized, prioritizing official sources |
+
+A fluent sentence is not evidence. Missing support becomes an author query.
+
+## Validation and tests
+
+Run the deterministic package checks locally:
+
+```bash
+python3 tests/validate_package.py
+```
+
+The test verifies the skill manifest, required resources, invocation metadata, bilingual README links, provenance links, and unfinished placeholders. GitHub Actions runs the same check on every push and pull request.
+
+The repository also includes [behavioral acceptance cases](tests/behavior-cases.md) for semantic preservation, claim calibration, section-aware editing, voice matching, and structural compression. These cases specify the expected invariants without pretending that a static test can measure prose quality by keyword count.
 
 ## Repository structure
 
@@ -57,91 +150,38 @@ PASS | PASS WITH QUERIES | FAIL
 academic-humanizer/
 ├── SKILL.md
 ├── README.md
+├── README.zh-CN.md
 ├── LICENSE
 ├── agents/
 │   └── openai.yaml
-└── references/
-    └── rubric.md
+├── examples/
+│   └── before-after.md
+├── references/
+│   └── rubric.md
+└── tests/
+    ├── behavior-cases.md
+    └── validate_package.py
 ```
-
-`SKILL.md` contains the operating workflow. `references/rubric.md` contains the detailed severity scale, diagnostic families, false-positive controls, claim-verb calibration, and independent comparison checklist.
-
-## Installation
-
-Clone the repository directly into the Codex skills directory:
-
-```bash
-git clone https://github.com/thejaytang/academic-humanizer.git ~/.codex/skills/academic-humanizer
-```
-
-If the directory already exists, update it from the repository instead of cloning another copy:
-
-```bash
-git -C ~/.codex/skills/academic-humanizer pull --ff-only
-```
-
-The skill becomes discoverable in a new Codex turn.
-
-## Usage
-
-Explicit invocation:
-
-```text
-Use $academic-humanizer to polish this Discussion section with minimal edits.
-Preserve every number, citation, limitation, and causal boundary.
-```
-
-Voice and venue matching:
-
-```text
-Use $academic-humanizer to match the voice in author-sample.pdf and polish
-manuscript.docx for the target venue. Separate binding venue requirements
-from stylistic inferences.
-```
-
-Audit only:
-
-```text
-Use $academic-humanizer in audit mode. Do not rewrite the manuscript.
-Identify section-function problems and claim-evidence mismatches by paragraph.
-```
-
-Structural compression:
-
-```text
-Use $academic-humanizer to reduce this abstract to 200 words. Mark content as
-essential, supporting, procedural, redundant, or misplaced before editing.
-```
-
-## Evidence boundaries
-
-The skill distinguishes three evidence scopes:
-
-- **Text-only**: it uses only evidence visible in the passage and does not fill missing support.
-- **Source-backed**: it checks against manuscript materials, tables, figures, references, or analysis outputs supplied by the user.
-- **Externally verified**: it verifies current rules or factual claims only when the task authorizes external verification, prioritizing official sources.
-
-Missing evidence is returned as an author query. Fluent prose is never treated as evidence.
 
 ## Sources and attribution
 
 This implementation combines and substantially reorganizes ideas from two MIT-licensed repositories:
 
-1. [AIScientists-Dev/academic-humanizer at `94b88b2`](https://github.com/AIScientists-Dev/academic-humanizer/tree/94b88b23703bed7df507acae7d6d5876209a0cdf), the upstream academic-humanizer project (`SKILL.md` version `0.3.3`). It informed the academic-register protections, author voice and venue matching, claim-evidence discipline, and the explicit boundary against detector evasion.
+1. [AIScientists-Dev/academic-humanizer at `94b88b2`](https://github.com/AIScientists-Dev/academic-humanizer/tree/94b88b23703bed7df507acae7d6d5876209a0cdf), the upstream academic-humanizer project (`SKILL.md` version `0.3.3`). It informed the academic-register protections, author voice and venue matching, claim-evidence discipline, and boundary against detector evasion.
 2. [thejaytang/academic-ai-style-auditor at `b909f82`](https://github.com/thejaytang/academic-ai-style-auditor/tree/b909f82df7d43ca04370f9215f6bac3a648141e3), the author's earlier Codex skill. It contributed the paragraph-level audit model, severity and confidence judgments, evidence-based diagnosis, and false-positive controls.
 
-The present version adds an explicit editing contract, evidence-scope classification, preservation ledger, information-value gate, section-specific editing rules, proposition-level semantic checks, cross-artifact consistency checks, and an independent validation gate.
+The present version adds an editing contract, evidence-scope classification, preservation ledger, information-value gate, section-specific rules, proposition-level semantic checks, cross-artifact consistency checks, and independent validation.
 
-This repository is an independent derivative implementation. It is not an official OpenAI project and is not an official release of AIScientists-Dev.
+This is an independent derivative implementation, not an official OpenAI project or an official AIScientists-Dev release.
 
 ## Responsible use
 
 - Do not use the skill to infer whether a person used AI.
-- Do not optimize text for an AI-detector score or disguise provenance.
+- Do not optimize text for detector scores or disguise provenance.
 - Do not fabricate facts, citations, mechanisms, results, limitations, or author preferences.
 - Follow the disclosure and authorship requirements of the relevant institution, funder, journal, or conference.
-- Treat revisions as editorial assistance requiring author review.
+- Treat every revision as editorial assistance requiring author review.
 
 ## License
 
-Released under the MIT License. See [LICENSE](LICENSE) for the license and upstream notices.
+Released under the [MIT License](LICENSE), with upstream notices preserved.
