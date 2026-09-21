@@ -90,6 +90,19 @@ See [more before/after examples](examples/before-after.md) and the [behavioral a
 
 ## How it works
 
+```mermaid
+flowchart TD
+  N0["Text and author samples"]
+  N1["Protected claims and evidence"]
+  N2["Revision for the requested purpose"]
+  N3["Independent revision check"]
+  N4["Author review"]
+  N0 --> N1
+  N1 --> N2
+  N2 --> N3
+  N3 --> N4
+```
+
 ```text
 Editing contract
       ↓
