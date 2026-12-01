@@ -1,0 +1,7 @@
+interface:
+  display_name: "Academic AI Style Auditor"
+  short_description: "Audits AI-like academic prose patterns"
+  default_prompt: "Use $academic-ai-style-auditor to audit this academic text paragraph by paragraph for overly AI-like, mechanical, vague, or formulaic language."
+
+policy:
+  allow_implicit_invocation: true
