@@ -246,3 +246,8 @@ This is an independent derivative implementation, not an official OpenAI project
 ## License
 
 Released under the [MIT License](LICENSE), with upstream notices preserved.
+
+<!-- storage-location -->
+---
+
+Storage: materials for this project that are not code (data, documents, large files), if any, are kept in the owner's Google Drive at `归档/ai-lab/academic-humanizer/`.
